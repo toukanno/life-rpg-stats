@@ -1,1 +1,108 @@
-<\!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>日常をRPGのステータスで管理するアプリ</title><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Noto Sans JP',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem}h1{font-size:2.5rem;margin-bottom:.5rem}.sub{color:#94a3b8;margin-bottom:2rem}.badge{display:inline-block;padding:.4rem 1rem;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3);border-radius:999px;color:#38bdf8;font-size:.85rem;margin-bottom:1.5rem}.desc{max-width:400px;color:#94a3b8;line-height:1.8}.wip{margin-top:2rem;padding:1rem 2rem;background:rgba(255,255,255,.05);border-radius:8px;font-size:.85rem;color:#64748b}</style></head><body><div style="font-size:4rem;margin-bottom:1rem">🚧</div><h1>⚔ 人生RPG 日常をRPGのステータスで管理するアプリ</h1><p class="sub">life-rpg-stats</p><div class="badge">開発中</div><p class="desc">このアプリは現在開発中です。もうすぐ遊べるようになります！</p><div class="wip">🛠 Under Construction — Coming Soon</div></body></html>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人生RPGステータス</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);color:#e2e8f0;min-height:100vh;padding:1rem}
+.container{max-width:500px;margin:0 auto}
+h1{text-align:center;font-size:1.8rem;margin:1rem 0;background:linear-gradient(90deg,#f9d423,#ff4e50);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.char-card{background:rgba(255,255,255,.07);backdrop-filter:blur(10px);border-radius:16px;padding:1.5rem;margin-bottom:1rem;border:1px solid rgba(255,255,255,.1);animation:fadeIn .5s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.level-badge{text-align:center;margin-bottom:1rem}
+.level-badge span{display:inline-block;background:linear-gradient(135deg,#f9d423,#ff4e50);color:#000;font-weight:bold;padding:.4rem 1.2rem;border-radius:20px;font-size:1.1rem}
+.exp-bar-wrap{background:rgba(0,0,0,.3);border-radius:10px;height:20px;margin:.5rem 0 1rem;overflow:hidden;position:relative}
+.exp-bar{height:100%;background:linear-gradient(90deg,#6366f1,#a855f7);border-radius:10px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.exp-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:.7rem;font-weight:bold;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.stat-row{display:flex;align-items:center;margin:.6rem 0;gap:.5rem}
+.stat-icon{font-size:1.3rem;width:2rem;text-align:center}
+.stat-name{width:3rem;font-size:.85rem;color:#94a3b8}
+.stat-bar-wrap{flex:1;background:rgba(0,0,0,.3);border-radius:8px;height:14px;overflow:hidden}
+.stat-bar{height:100%;border-radius:8px;transition:width .5s ease}
+.stat-val{width:2.5rem;text-align:right;font-size:.85rem;font-weight:bold}
+.stat-btns{display:flex;gap:.3rem}
+.stat-btns button{background:rgba(255,255,255,.1);border:none;color:#e2e8f0;width:24px;height:24px;border-radius:6px;cursor:pointer;font-size:.8rem;transition:all .2s}
+.stat-btns button:hover{background:rgba(255,255,255,.25);transform:scale(1.1)}
+.activities{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-top:1rem}
+.act-btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);color:#e2e8f0;padding:.7rem;border-radius:12px;cursor:pointer;font-size:.8rem;transition:all .3s;text-align:center}
+.act-btn:hover{background:rgba(255,255,255,.15);transform:translateY(-2px);box-shadow:0 4px 15px rgba(0,0,0,.3)}
+.act-btn:active{transform:scale(.95)}
+.act-btn .emoji{font-size:1.5rem;display:block;margin-bottom:.3rem}
+.log{margin-top:1rem;max-height:150px;overflow-y:auto;font-size:.75rem;color:#94a3b8}
+.log-entry{padding:.3rem .5rem;border-left:2px solid #6366f1;margin:.3rem 0;animation:slideIn .3s ease}
+@keyframes slideIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
+.name-input{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:#e2e8f0;padding:.5rem .8rem;border-radius:10px;width:100%;font-size:1rem;text-align:center;margin-bottom:.5rem}
+.name-input:focus{outline:none;border-color:#6366f1}
+.class-select{display:flex;gap:.5rem;justify-content:center;margin-bottom:1rem;flex-wrap:wrap}
+.class-btn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#94a3b8;padding:.3rem .8rem;border-radius:20px;cursor:pointer;font-size:.8rem;transition:all .2s}
+.class-btn.active{background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;border-color:transparent}
+.toast{position:fixed;top:1rem;left:50%;transform:translateX(-50%) translateY(-100px);background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;padding:.6rem 1.2rem;border-radius:12px;font-size:.85rem;font-weight:bold;transition:transform .4s cubic-bezier(.4,0,.2,1);z-index:100;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>人生RPGステータス</h1>
+<div class="char-card">
+  <input class="name-input" id="charName" placeholder="キャラクター名を入力" maxlength="20">
+  <div class="class-select" id="classSelect"></div>
+  <div class="level-badge"><span id="levelBadge">Lv.1 冒険者</span></div>
+  <div class="exp-bar-wrap"><div class="exp-bar" id="expBar" style="width:0%"></div><div class="exp-text" id="expText">0 / 100 EXP</div></div>
+  <div id="statsContainer"></div>
+</div>
+<div class="char-card">
+  <div style="font-size:.9rem;font-weight:bold;margin-bottom:.5rem">日常アクティビティ</div>
+  <div class="activities" id="activities"></div>
+</div>
+<div class="char-card">
+  <div style="font-size:.9rem;font-weight:bold;margin-bottom:.5rem">冒険ログ</div>
+  <div class="log" id="log"></div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const STATS=[
+  {key:'hp',name:'体力',icon:'❤️',color:'#ef4444'},
+  {key:'int',name:'知力',icon:'📚',color:'#6366f1'},
+  {key:'cha',name:'魅力',icon:'✨',color:'#f59e0b'},
+  {key:'str',name:'筋力',icon:'💪',color:'#22c55e'},
+  {key:'dex',name:'器用',icon:'🎯',color:'#06b6d4'},
+  {key:'luk',name:'運',icon:'🍀',color:'#a855f7'}
+];
+const CLASSES=[
+  {name:'戦士',emoji:'⚔️'},{name:'魔法使い',emoji:'🧙'},{name:'盗賊',emoji:'🗡️'},
+  {name:'僧侶',emoji:'🛡️'},{name:'吟遊詩人',emoji:'🎵'},{name:'商人',emoji:'💰'}
+];
+const ACTIVITIES=[
+  {name:'運動する',emoji:'🏃',stats:{hp:2,str:2},exp:15},
+  {name:'読書する',emoji:'📖',stats:{int:3,luk:1},exp:12},
+  {name:'人と会う',emoji:'🤝',stats:{cha:3,luk:1},exp:12},
+  {name:'料理する',emoji:'🍳',stats:{dex:2,hp:1},exp:10},
+  {name:'瞑想する',emoji:'🧘',stats:{int:1,luk:2,hp:1},exp:10},
+  {name:'仕事する',emoji:'💼',stats:{str:1,int:1,dex:1},exp:20},
+  {name:'冒険する',emoji:'🗺️',stats:{str:1,dex:1,luk:2},exp:18},
+  {name:'休息する',emoji:'😴',stats:{hp:3},exp:5}
+];
+let state=JSON.parse(localStorage.getItem('rpg-state'))||{name:'',cls:0,level:1,exp:0,stats:{hp:10,int:10,cha:10,str:10,dex:10,luk:10},log:[]};
+function save(){localStorage.setItem('rpg-state',JSON.stringify(state))}
+function expNeeded(){return state.level*100}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)}
+function checkLevelUp(){while(state.exp>=expNeeded()){state.exp-=expNeeded();state.level++;showToast(`レベルアップ！ Lv.${state.level} になった！`);addLog(`レベル${state.level}に到達した！`)}}
+function addLog(msg){state.log.unshift({msg,time:new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})});if(state.log.length>50)state.log.pop();renderLog()}
+function renderLog(){const el=document.getElementById('log');el.innerHTML=state.log.map(l=>`<div class="log-entry">${l.time} - ${l.msg}</div>`).join('')}
+function renderStats(){const c=document.getElementById('statsContainer');c.innerHTML=STATS.map(s=>{const v=state.stats[s.key];const pct=Math.min(v,100);return`<div class="stat-row"><div class="stat-icon">${s.icon}</div><div class="stat-name">${s.name}</div><div class="stat-bar-wrap"><div class="stat-bar" style="width:${pct}%;background:${s.color}"></div></div><div class="stat-val">${v}</div><div class="stat-btns"><button onclick="modStat('${s.key}',-1)">-</button><button onclick="modStat('${s.key}',1)">+</button></div></div>`}).join('')}
+function modStat(key,d){state.stats[key]=Math.max(1,Math.min(99,state.stats[key]+d));save();renderStats()}
+function renderActivities(){const el=document.getElementById('activities');el.innerHTML=ACTIVITIES.map((a,i)=>`<button class="act-btn" onclick="doActivity(${i})"><span class="emoji">${a.emoji}</span>${a.name}</button>`).join('')}
+function doActivity(i){const a=ACTIVITIES[i];Object.entries(a.stats).forEach(([k,v])=>{state.stats[k]=Math.min(99,state.stats[k]+v)});state.exp+=a.exp;checkLevelUp();addLog(`${a.emoji} ${a.name} → +${a.exp}EXP`);save();renderAll()}
+function renderLevel(){document.getElementById('levelBadge').textContent=`Lv.${state.level} ${CLASSES[state.cls].emoji} ${CLASSES[state.cls].name}`;const pct=Math.floor(state.exp/expNeeded()*100);document.getElementById('expBar').style.width=pct+'%';document.getElementById('expText').textContent=`${state.exp} / ${expNeeded()} EXP`}
+function renderClasses(){const el=document.getElementById('classSelect');el.innerHTML=CLASSES.map((c,i)=>`<button class="class-btn${i===state.cls?' active':''}" onclick="pickClass(${i})">${c.emoji} ${c.name}</button>`).join('')}
+function pickClass(i){state.cls=i;save();renderAll()}
+function renderAll(){renderStats();renderLevel();renderClasses();renderLog();renderActivities()}
+document.getElementById('charName').value=state.name;
+document.getElementById('charName').addEventListener('input',e=>{state.name=e.target.value;save()});
+renderAll();
+</script>
+</body>
+</html>
