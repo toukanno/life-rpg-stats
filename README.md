@@ -19,3 +19,11 @@ open index.html
 
 - ブラウザだけで完結する人生RPGステータスアプリ
 - データはlocalStorageに保存（該当する場合）
+
+## デモ
+
+https://toukanno.github.io/life-rpg-stats/
+
+## ライセンス
+
+[MIT License](LICENSE)
